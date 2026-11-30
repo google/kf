@@ -211,7 +211,7 @@ applications:
     path: "foo/Dockerfile"
 `,
 			expected:  nil,
-			expectErr: errors.New("manifest appears invalid: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal object into Go struct field Manifest.applications of type []manifest.Application"),
+			expectErr: errors.New("manifest appears invalid: error unmarshaling JSON: while decoding JSON: json: cannot unmarshal object into Go struct field .applications of type []manifest.Application"),
 		},
 		"extra properties parse correctly": {
 			fileContent: `---
