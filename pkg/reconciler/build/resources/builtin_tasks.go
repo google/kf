@@ -505,6 +505,8 @@ if __name__ == '__main__':
     main()
 EOF
 
+export PATH="${PATH}:/usr/lib/google-cloud-sdk/platform/bundledpythonunix/bin/"
+
 # This will retry a few times in case the gcloud command failed (i.e., WI token
 # hasn't had time to propagate).
 googleServiceAccount=$1
