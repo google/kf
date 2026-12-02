@@ -624,21 +624,31 @@ Module: github.com/aws/aws-sdk-go-v2/service/ssooidc
 Module: github.com/aws/aws-sdk-go-v2/service/sts
 Module: github.com/coreos/go-semver
 Module: github.com/go-jose/go-jose/v4
-Module: github.com/go-openapi/jsonpointer
 Module: github.com/go-openapi/jsonreference
 Module: github.com/go-openapi/jsonreference
 Module: github.com/go-openapi/swag
 Module: github.com/go-openapi/swag
 Module: github.com/go-openapi/swag/cmdutils
+Module: github.com/go-openapi/swag/cmdutils
+Module: github.com/go-openapi/swag/conv
 Module: github.com/go-openapi/swag/conv
 Module: github.com/go-openapi/swag/fileutils
-Module: github.com/go-openapi/swag/jsonname
+Module: github.com/go-openapi/swag/fileutils
+Module: github.com/go-openapi/swag/jsonutils
 Module: github.com/go-openapi/swag/jsonutils
 Module: github.com/go-openapi/swag/loading
+Module: github.com/go-openapi/swag/loading
+Module: github.com/go-openapi/swag/mangling
 Module: github.com/go-openapi/swag/mangling
 Module: github.com/go-openapi/swag/netutils
+Module: github.com/go-openapi/swag/netutils
+Module: github.com/go-openapi/swag/pools
+Module: github.com/go-openapi/swag/pools
+Module: github.com/go-openapi/swag/stringutils
 Module: github.com/go-openapi/swag/stringutils
 Module: github.com/go-openapi/swag/typeutils
+Module: github.com/go-openapi/swag/typeutils
+Module: github.com/go-openapi/swag/yamlutils
 Module: github.com/go-openapi/swag/yamlutils
 Module: github.com/golang/mock
 Module: github.com/golang/mock
@@ -3438,6 +3448,7 @@ Module: ./third_party/forked/v2-buildpack-lifecycle (imported as code.cloudfound
 Module: github.com/go-logr/stdr
 Module: github.com/go-logr/stdr
 Module: github.com/go-openapi/jsonpointer
+Module: github.com/go-openapi/jsonpointer
 Module: github.com/manifestival/client-go-client
 Module: github.com/manifestival/manifestival
 Module: github.com/modern-go/concurrent
@@ -3691,6 +3702,8 @@ Module: go.opentelemetry.io/otel/exporters/prometheus
 Module: go.opentelemetry.io/otel/exporters/prometheus
 Module: go.opentelemetry.io/otel/exporters/stdout/stdouttrace
 Module: go.opentelemetry.io/otel/exporters/stdout/stdouttrace
+Module: go.opentelemetry.io/otel/log
+Module: go.opentelemetry.io/otel/log
 Module: go.opentelemetry.io/otel/metric
 Module: go.opentelemetry.io/otel/metric
 Module: go.opentelemetry.io/otel/sdk
@@ -7095,19 +7108,6 @@ Copyright (c) 2016 Felix Geisendörfer (felix@debuggable.com)
 
 
 ===========================================================
-Module: github.com/mailru/easyjson
-
-
-Copyright (c) 2016 Mail.Ru Group
-
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-
-===========================================================
 Module: go.uber.org/zap
 Module: go.uber.org/zap
 
@@ -8104,33 +8104,6 @@ Module: github.com/segmentio/textio
 MIT License
 
 Copyright (c) 2018 Segment
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-
-===========================================================
-Module: github.com/josharian/intern
-
-
-MIT License
-
-Copyright (c) 2019 Josh Bleecher Snyder
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

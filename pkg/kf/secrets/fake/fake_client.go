@@ -21,7 +21,7 @@ package fake
 
 import (
 	context "context"
-	json "encoding/json"
+	jsontext "encoding/json/jsontext"
 	reflect "reflect"
 	time "time"
 
@@ -70,7 +70,7 @@ func (mr *FakeClientMockRecorder) Create(arg0, arg1, arg2 interface{}) *gomock.C
 }
 
 // CreateParamsSecret mocks base method.
-func (m *FakeClient) CreateParamsSecret(arg0 context.Context, arg1 kmeta.OwnerRefable, arg2 string, arg3 json.RawMessage) (*v1.Secret, error) {
+func (m *FakeClient) CreateParamsSecret(arg0 context.Context, arg1 kmeta.OwnerRefable, arg2 string, arg3 jsontext.Value) (*v1.Secret, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "CreateParamsSecret", arg0, arg1, arg2, arg3)
 	ret0, _ := ret[0].(*v1.Secret)
@@ -144,7 +144,7 @@ func (mr *FakeClientMockRecorder) Transform(arg0, arg1, arg2, arg3 interface{}) 
 }
 
 // UpdateParamsSecret mocks base method.
-func (m *FakeClient) UpdateParamsSecret(arg0 context.Context, arg1, arg2 string, arg3 json.RawMessage) (*v1.Secret, error) {
+func (m *FakeClient) UpdateParamsSecret(arg0 context.Context, arg1, arg2 string, arg3 jsontext.Value) (*v1.Secret, error) {
 	m.ctrl.T.Helper()
 	ret := m.ctrl.Call(m, "UpdateParamsSecret", arg0, arg1, arg2, arg3)
 	ret0, _ := ret[0].(*v1.Secret)

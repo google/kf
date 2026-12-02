@@ -32,7 +32,7 @@ substitutions:
   _RELEASE_FOLDER: '' # Defaults to _VERSION
   _REGISTRY_OVERRIDE: '' # Optional override for image registry in manifests
   _CLOUDSDK_IMAGE: 'gcr.io/google.com/cloudsdktool/cloud-sdk:alpine'
-  _GOLANG_IMAGE: 'golang:1.26'
+  _GOLANG_IMAGE: 'golang:1.27'
   _KO_VERSION: 'github.com/google/ko@v0.18.1'
 
 timeout: '1800s'
