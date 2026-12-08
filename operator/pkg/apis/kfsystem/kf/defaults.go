@@ -54,10 +54,15 @@ const (
 
 	// Images used for build purposes
 
+	// DefaultBuildFuseSidecarImage is the fallback image used to copy /bin/mapfs
+	// into V2 buildpack app images when buildFuseSidecarImage is unset.
+	DefaultBuildFuseSidecarImage = "gcr.io/kf-releases/fusesidecar:v2.11.14"
+
 	buildKanikoExecutorImageKey   = "buildKanikoExecutorImage"
 	buildInfoImageKey             = "buildInfoImage"
 	buildTokenDownloadImageKey    = "buildTokenDownloadImage"
 	buildHelpersImageKey          = "buildHelpersImage"
+	buildFuseSidecarImageKey      = "buildFuseSidecarImage"
 	buildpacksV2LifecycleImageKey = "buildpacksV2LifecycleImage"
 	nopImageKey                   = "nopImage"
 )
@@ -98,6 +103,7 @@ type DefaultsConfig struct {
 	BuildInfoImage           string `json:"buildInfoImage,omitempty"`
 	BuildTokenDownloadImage  string `json:"buildTokenDownloadImage,omitempty"`
 	BuildHelpersImage        string `json:"buildHelpersImage,omitempty"`
+	BuildFuseSidecarImage    string `json:"buildFuseSidecarImage,omitempty"`
 	NopImage                 string `json:"nopImage,omitempty"`
 
 	// BuildpacksV2LifecycleImage is the image URL for the V2 buildpack
@@ -197,6 +203,10 @@ func BuiltinDefaultsConfig() *DefaultsConfig {
 		// Default to v2 stacks like CF users expect.
 		SpaceDefaultToV3Stack: false,
 
+		// Default to the last separately released fusesidecar image so clusters
+		// with an older config-defaults ConfigMap continue to work.
+		BuildFuseSidecarImage: DefaultBuildFuseSidecarImage,
+
 		// Default to what Kf did prior to scaling CPU by GB/RAM.
 		AppCPUPerGBOfRAM: &defaultCPUPerGBOfRAM,
 
@@ -272,6 +282,7 @@ func (defaultsConfig *DefaultsConfig) getStringValues() map[string]*string {
 		buildInfoImageKey:             &defaultsConfig.BuildInfoImage,
 		buildTokenDownloadImageKey:    &defaultsConfig.BuildTokenDownloadImage,
 		buildHelpersImageKey:          &defaultsConfig.BuildHelpersImage,
+		buildFuseSidecarImageKey:      &defaultsConfig.BuildFuseSidecarImage,
 		buildpacksV2LifecycleImageKey: &defaultsConfig.BuildpacksV2LifecycleImage,
 		buildTimeoutKey:               &defaultsConfig.BuildTimeout,
 		nopImageKey:                   &defaultsConfig.NopImage,

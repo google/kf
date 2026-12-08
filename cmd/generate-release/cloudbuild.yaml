@@ -167,6 +167,43 @@ steps:
       docker push "gcr.io/${PROJECT_ID}/kf-thirdparty:$${TAG}"
     done
 
+- id: build fusesidecar image
+  waitFor: ["setup workspace"]
+  name: "${_CLOUDSDK_IMAGE}"
+  dir: /workspace
+  entrypoint: bash
+  args:
+  - '-euxc'
+  - |
+    if ! command -v docker &> /dev/null; then
+      apk add --no-cache docker-cli
+    fi
+    mapfile -t TAGS < /workspace/substitutions/tags
+    IMAGES=()
+    for TAG in "$${TAGS[@]}"; do
+      IMAGES+=("-t" "gcr.io/${PROJECT_ID}/fusesidecar:$${TAG}")
+    done
+    docker build \
+      -f ./third_party/mapfs/Dockerfile \
+      --build-arg "GOLANG_IMAGE=${_GOLANG_IMAGE}" \
+      "$${IMAGES[@]}" ./third_party/mapfs
+
+- id: push fusesidecar image
+  waitFor: ["build fusesidecar image"]
+  name: "${_CLOUDSDK_IMAGE}"
+  dir: /workspace
+  entrypoint: bash
+  args:
+  - '-euxc'
+  - |
+    if ! command -v docker &> /dev/null; then
+      apk add --no-cache docker-cli
+    fi
+    mapfile -t TAGS < /workspace/substitutions/tags
+    for TAG in "$${TAGS[@]}"; do
+      docker push "gcr.io/${PROJECT_ID}/fusesidecar:$${TAG}"
+    done
+
 - id: generate v2 lifecycle image artifacts
   name: "${_GOLANG_IMAGE}"
   dir: /workspace
@@ -222,7 +259,7 @@ steps:
 
     go install "${_KO_VERSION}"
 
-    ko resolve --filename config --tags "$${VERSION}" | sed "s/VERSION_PLACEHOLDER/$${VERSION}/" > /workspace/bin/kf.yaml
+    ko resolve --filename config --tags "$${VERSION}" | sed "s/VERSION_PLACEHOLDER/$${VERSION}/g" > /workspace/bin/kf.yaml
 
     if [ -n "$${REGISTRY_OVERRIDE}" ]; then
       sed -i "s|gcr.io/${PROJECT_ID}/|gcr.io/$${REGISTRY_OVERRIDE}/|g" /workspace/bin/kf.yaml
@@ -414,6 +451,7 @@ steps:
   - generate cloud build templates
   - generate Kf Release
   - generate kf Operator Release
+  - push fusesidecar image
   - package third_party
   - download Tekton
   entrypoint: bash
@@ -489,4 +527,5 @@ steps:
 images:
 - gcr.io/${PROJECT_ID}/kf-release-deployer:${_VERSION}
 - gcr.io/${PROJECT_ID}/kf-thirdparty:${_VERSION}
+- gcr.io/${PROJECT_ID}/fusesidecar:${_VERSION}
 - gcr.io/$PROJECT_ID/v2-to-v3-builder:${_VERSION}

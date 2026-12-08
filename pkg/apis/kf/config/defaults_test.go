@@ -19,6 +19,7 @@ import (
 	"testing"
 
 	"github.com/google/kf/v2/pkg/kf/testutil"
+	corev1 "k8s.io/api/core/v1"
 	cmtesting "knative.dev/pkg/configmap/testing"
 	"sigs.k8s.io/yaml"
 )
@@ -41,6 +42,7 @@ func TestPatchConfigMap(t *testing.T) {
 		buildInfoImageKey,
 		buildTokenDownloadImageKey,
 		buildHelpersImageKey,
+		buildFuseSidecarImageKey,
 		buildpacksV2LifecycleImageKey,
 		buildDisableIstioSidecarKey,
 		buildKanikoRobustSnapshotKey,
@@ -83,6 +85,7 @@ func TestPatchConfigMap(t *testing.T) {
 
 	// Delete a string and ensure the patch doesn't use the empty value.
 	defaultsConfig.BuildKanikoExecutorImage = ""
+	defaultsConfig.BuildFuseSidecarImage = ""
 
 	// Change a feature flag value in DefaultsConfig, then patch the original ConfigMap with this change.
 	ffToChange := "enable_some_feature"
@@ -154,4 +157,27 @@ func ExampleIsYAMLEqual() {
 	//
 	// IsYAMLEqual: true
 	// Error: <nil>
+}
+
+func TestBuildFuseSidecarImageDefaultAndOverride(t *testing.T) {
+	t.Parallel()
+
+	t.Run("falls back to default when absent from configmap", func(t *testing.T) {
+		cfg, err := NewDefaultsConfigFromConfigMap(&corev1.ConfigMap{
+			Data: map[string]string{},
+		})
+		testutil.AssertNil(t, "err", err)
+		testutil.AssertEqual(t, "BuildFuseSidecarImage", DefaultBuildFuseSidecarImage, cfg.BuildFuseSidecarImage)
+	})
+
+	t.Run("uses configured value when present in configmap", func(t *testing.T) {
+		const want = "gcr.io/custom-project/fusesidecar:v2.12.7"
+		cfg, err := NewDefaultsConfigFromConfigMap(&corev1.ConfigMap{
+			Data: map[string]string{
+				buildFuseSidecarImageKey: want,
+			},
+		})
+		testutil.AssertNil(t, "err", err)
+		testutil.AssertEqual(t, "BuildFuseSidecarImage", want, cfg.BuildFuseSidecarImage)
+	})
 }

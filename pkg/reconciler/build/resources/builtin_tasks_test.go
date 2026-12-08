@@ -17,6 +17,7 @@ package resources
 import (
 	"fmt"
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/google/kf/v2/pkg/apis/kf/config"
@@ -248,5 +249,46 @@ func assertValidTektonParams(t *testing.T, params map[string]bool, fieldValue st
 		if _, ok := params[paramName]; !ok {
 			t.Errorf("referenced undefined parameter: %q in %q", paramName, fieldValue)
 		}
+	}
+}
+
+func TestBuildpackV2TaskFuseSidecarImage(t *testing.T) {
+	t.Parallel()
+
+	cases := map[string]struct {
+		cfg       *config.DefaultsConfig
+		wantImage string
+	}{
+		"default from BuiltinDefaultsConfig": {
+			cfg:       config.BuiltinDefaultsConfig(),
+			wantImage: config.DefaultBuildFuseSidecarImage,
+		},
+		"fallback when empty": {
+			cfg:       &config.DefaultsConfig{},
+			wantImage: config.DefaultBuildFuseSidecarImage,
+		},
+		"custom configured image": {
+			cfg: &config.DefaultsConfig{
+				BuildFuseSidecarImage: "gcr.io/my-project/fusesidecar:v2.12.7",
+			},
+			wantImage: "gcr.io/my-project/fusesidecar:v2.12.7",
+		},
+	}
+
+	for tn, tc := range cases {
+		t.Run(tn, func(t *testing.T) {
+			task := buildpackV2Task(tc.cfg)
+			var runLifecycleScript string
+			for _, step := range task.Steps {
+				if step.Name == "run-lifecycle" {
+					testutil.AssertTrue(t, "run-lifecycle args", len(step.Args) >= 2)
+					runLifecycleScript = step.Args[1]
+				}
+			}
+			wantLine := fmt.Sprintf("FROM %s as builder", tc.wantImage)
+			if !strings.Contains(runLifecycleScript, wantLine) {
+				t.Errorf("expected run-lifecycle script to contain %q, got:\n%s", wantLine, runLifecycleScript)
+			}
+		})
 	}
 }

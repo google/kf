@@ -30,11 +30,11 @@ In order for these operations to work:
 
 ## Update your Dockerfile
 
-First, you'll need to update your Dockerfile to add the `mapfs` binary to your application:
+First, you'll need to update your Dockerfile to add the `mapfs` binary to your application. Replace `<KF_VERSION>` with your current Kf release version tag (for example, `v2.12.6`, or the `buildFuseSidecarImage` value configured in `config-defaults`):
 
 ```dockerfile
-# Get the mapfs binrary from a version of Kf.
-FROM gcr.io/kf-releases/fusesidecar:v2.11.14 as builder
+# Get the mapfs binary from your current Kf release version.
+FROM gcr.io/kf-releases/fusesidecar:<KF_VERSION> AS builder
 COPY --from=builder --chown=root:vcap /bin/mapfs /bin/mapfs
 
 # Allow users other than root to use fuse.
