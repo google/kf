@@ -78,9 +78,9 @@ func buildpackV2Task(cfg *config.DefaultsConfig) *tektonv1beta1.TaskSpec {
 		optionalKanikoFlags = append(optionalKanikoFlags, "--snapshot-mode=redo")
 	}
 
-	fuseSidecarImage := cfg.BuildFuseSidecarImage
+	fuseSidecarImage := cfg.FuseSidecarImage
 	if fuseSidecarImage == "" {
-		fuseSidecarImage = config.DefaultBuildFuseSidecarImage
+		fuseSidecarImage = config.DefaultFuseSidecarImage
 	}
 
 	return &tektonv1beta1.TaskSpec{

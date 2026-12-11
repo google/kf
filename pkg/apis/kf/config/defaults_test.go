@@ -42,7 +42,7 @@ func TestPatchConfigMap(t *testing.T) {
 		buildInfoImageKey,
 		buildTokenDownloadImageKey,
 		buildHelpersImageKey,
-		buildFuseSidecarImageKey,
+		fuseSidecarImageKey,
 		buildpacksV2LifecycleImageKey,
 		buildDisableIstioSidecarKey,
 		buildKanikoRobustSnapshotKey,
@@ -85,7 +85,7 @@ func TestPatchConfigMap(t *testing.T) {
 
 	// Delete a string and ensure the patch doesn't use the empty value.
 	defaultsConfig.BuildKanikoExecutorImage = ""
-	defaultsConfig.BuildFuseSidecarImage = ""
+	defaultsConfig.FuseSidecarImage = ""
 
 	// Change a feature flag value in DefaultsConfig, then patch the original ConfigMap with this change.
 	ffToChange := "enable_some_feature"
@@ -159,7 +159,7 @@ func ExampleIsYAMLEqual() {
 	// Error: <nil>
 }
 
-func TestBuildFuseSidecarImageDefaultAndOverride(t *testing.T) {
+func TestFuseSidecarImageDefaultAndOverride(t *testing.T) {
 	t.Parallel()
 
 	t.Run("falls back to default when absent from configmap", func(t *testing.T) {
@@ -167,17 +167,17 @@ func TestBuildFuseSidecarImageDefaultAndOverride(t *testing.T) {
 			Data: map[string]string{},
 		})
 		testutil.AssertNil(t, "err", err)
-		testutil.AssertEqual(t, "BuildFuseSidecarImage", DefaultBuildFuseSidecarImage, cfg.BuildFuseSidecarImage)
+		testutil.AssertEqual(t, "FuseSidecarImage", DefaultFuseSidecarImage, cfg.FuseSidecarImage)
 	})
 
 	t.Run("uses configured value when present in configmap", func(t *testing.T) {
 		const want = "gcr.io/custom-project/fusesidecar:v2.12.7"
 		cfg, err := NewDefaultsConfigFromConfigMap(&corev1.ConfigMap{
 			Data: map[string]string{
-				buildFuseSidecarImageKey: want,
+				fuseSidecarImageKey: want,
 			},
 		})
 		testutil.AssertNil(t, "err", err)
-		testutil.AssertEqual(t, "BuildFuseSidecarImage", want, cfg.BuildFuseSidecarImage)
+		testutil.AssertEqual(t, "FuseSidecarImage", want, cfg.FuseSidecarImage)
 	})
 }

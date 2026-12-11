@@ -47,7 +47,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 		buildInfoImageKey,
 		buildTokenDownloadImageKey,
 		buildHelpersImageKey,
-		buildFuseSidecarImageKey,
+		fuseSidecarImageKey,
 		buildpacksV2LifecycleImageKey,
 		buildDisableIstioSidecarKey,
 		buildPodResourcesKey,
@@ -115,7 +115,7 @@ func TestStoreLoadWithContext(t *testing.T) {
 	testutil.AssertEqual(t, "SpaceStackDefaultToV3", true, configDefaults.SpaceDefaultToV3Stack)
 
 	testutil.AssertEqual(t, "RouteServiceProxyImage", "ko://github.com/google/kf/v2/route-service-proxy-src", configDefaults.RouteServiceProxyImage)
-	testutil.AssertEqual(t, "BuildFuseSidecarImage", "gcr.io/PROJECT_PLACEHOLDER/fusesidecar:VERSION_PLACEHOLDER", configDefaults.BuildFuseSidecarImage)
+	testutil.AssertEqual(t, "FuseSidecarImage", "gcr.io/PROJECT_PLACEHOLDER/fusesidecar:VERSION_PLACEHOLDER", configDefaults.FuseSidecarImage)
 
 	expectFeatureFlags := []struct {
 		name         string       // name of the flag

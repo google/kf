@@ -30,7 +30,7 @@ In order for these operations to work:
 
 ## Update your Dockerfile
 
-First, you'll need to update your Dockerfile to add the `mapfs` binary to your application. Replace `<KF_VERSION>` with your current Kf release version tag (for example, `v2.12.6`, or the `buildFuseSidecarImage` value configured in `config-defaults`):
+First, you'll need to update your Dockerfile to add the `mapfs` binary to your application. Replace `<KF_VERSION>` with your current Kf release version tag (for example, `v2.12.6`, or the `fuseSidecarImage` value configured in `config-defaults`):
 
 ```dockerfile
 # Get the mapfs binary from your current Kf release version.

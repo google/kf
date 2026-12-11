@@ -261,15 +261,15 @@ func TestBuildpackV2TaskFuseSidecarImage(t *testing.T) {
 	}{
 		"default from BuiltinDefaultsConfig": {
 			cfg:       config.BuiltinDefaultsConfig(),
-			wantImage: config.DefaultBuildFuseSidecarImage,
+			wantImage: config.DefaultFuseSidecarImage,
 		},
 		"fallback when empty": {
 			cfg:       &config.DefaultsConfig{},
-			wantImage: config.DefaultBuildFuseSidecarImage,
+			wantImage: config.DefaultFuseSidecarImage,
 		},
 		"custom configured image": {
 			cfg: &config.DefaultsConfig{
-				BuildFuseSidecarImage: "gcr.io/my-project/fusesidecar:v2.12.7",
+				FuseSidecarImage: "gcr.io/my-project/fusesidecar:v2.12.7",
 			},
 			wantImage: "gcr.io/my-project/fusesidecar:v2.12.7",
 		},

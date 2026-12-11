@@ -54,15 +54,15 @@ const (
 
 	// Images used for build purposes
 
-	// DefaultBuildFuseSidecarImage is the fallback image used to copy /bin/mapfs
-	// into V2 buildpack app images when buildFuseSidecarImage is unset.
-	DefaultBuildFuseSidecarImage = "gcr.io/kf-releases/fusesidecar:v2.11.14"
+	// DefaultFuseSidecarImage is the fallback image containing /bin/mapfs,
+	// copied into V2 buildpack app images when fuseSidecarImage is unset.
+	DefaultFuseSidecarImage = "gcr.io/kf-releases/fusesidecar:v2.11.14"
 
 	buildKanikoExecutorImageKey   = "buildKanikoExecutorImage"
 	buildInfoImageKey             = "buildInfoImage"
 	buildTokenDownloadImageKey    = "buildTokenDownloadImage"
 	buildHelpersImageKey          = "buildHelpersImage"
-	buildFuseSidecarImageKey      = "buildFuseSidecarImage"
+	fuseSidecarImageKey           = "fuseSidecarImage"
 	buildpacksV2LifecycleImageKey = "buildpacksV2LifecycleImage"
 	nopImageKey                   = "nopImage"
 )
@@ -103,7 +103,7 @@ type DefaultsConfig struct {
 	BuildInfoImage           string `json:"buildInfoImage,omitempty"`
 	BuildTokenDownloadImage  string `json:"buildTokenDownloadImage,omitempty"`
 	BuildHelpersImage        string `json:"buildHelpersImage,omitempty"`
-	BuildFuseSidecarImage    string `json:"buildFuseSidecarImage,omitempty"`
+	FuseSidecarImage         string `json:"fuseSidecarImage,omitempty"`
 	NopImage                 string `json:"nopImage,omitempty"`
 
 	// BuildpacksV2LifecycleImage is the image URL for the V2 buildpack
@@ -205,7 +205,7 @@ func BuiltinDefaultsConfig() *DefaultsConfig {
 
 		// Default to the last separately released fusesidecar image so clusters
 		// with an older config-defaults ConfigMap continue to work.
-		BuildFuseSidecarImage: DefaultBuildFuseSidecarImage,
+		FuseSidecarImage: DefaultFuseSidecarImage,
 
 		// Default to what Kf did prior to scaling CPU by GB/RAM.
 		AppCPUPerGBOfRAM: &defaultCPUPerGBOfRAM,
@@ -282,7 +282,7 @@ func (defaultsConfig *DefaultsConfig) getStringValues() map[string]*string {
 		buildInfoImageKey:             &defaultsConfig.BuildInfoImage,
 		buildTokenDownloadImageKey:    &defaultsConfig.BuildTokenDownloadImage,
 		buildHelpersImageKey:          &defaultsConfig.BuildHelpersImage,
-		buildFuseSidecarImageKey:      &defaultsConfig.BuildFuseSidecarImage,
+		fuseSidecarImageKey:           &defaultsConfig.FuseSidecarImage,
 		buildpacksV2LifecycleImageKey: &defaultsConfig.BuildpacksV2LifecycleImage,
 		buildTimeoutKey:               &defaultsConfig.BuildTimeout,
 		nopImageKey:                   &defaultsConfig.NopImage,

@@ -19,7 +19,7 @@
 # cfg:
 #   appCPUMin: 100m
 #   appCPUPerGBOfRAM: 100m
-#   buildFuseSidecarImage: gcr.io/kf-releases/fusesidecar:v2.11.14
+#   fuseSidecarImage: gcr.io/kf-releases/fusesidecar:v2.11.14
 # containerCommand: null
 # space:
 #   metadata: {}
