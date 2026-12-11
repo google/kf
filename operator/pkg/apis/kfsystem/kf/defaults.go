@@ -54,10 +54,15 @@ const (
 
 	// Images used for build purposes
 
+	// DefaultFuseSidecarImage is the fallback image containing /bin/mapfs,
+	// copied into V2 buildpack app images when fuseSidecarImage is unset.
+	DefaultFuseSidecarImage = "gcr.io/kf-releases/fusesidecar:v2.11.14"
+
 	buildKanikoExecutorImageKey   = "buildKanikoExecutorImage"
 	buildInfoImageKey             = "buildInfoImage"
 	buildTokenDownloadImageKey    = "buildTokenDownloadImage"
 	buildHelpersImageKey          = "buildHelpersImage"
+	fuseSidecarImageKey           = "fuseSidecarImage"
 	buildpacksV2LifecycleImageKey = "buildpacksV2LifecycleImage"
 	nopImageKey                   = "nopImage"
 )
@@ -98,6 +103,7 @@ type DefaultsConfig struct {
 	BuildInfoImage           string `json:"buildInfoImage,omitempty"`
 	BuildTokenDownloadImage  string `json:"buildTokenDownloadImage,omitempty"`
 	BuildHelpersImage        string `json:"buildHelpersImage,omitempty"`
+	FuseSidecarImage         string `json:"fuseSidecarImage,omitempty"`
 	NopImage                 string `json:"nopImage,omitempty"`
 
 	// BuildpacksV2LifecycleImage is the image URL for the V2 buildpack
@@ -197,6 +203,10 @@ func BuiltinDefaultsConfig() *DefaultsConfig {
 		// Default to v2 stacks like CF users expect.
 		SpaceDefaultToV3Stack: false,
 
+		// Default to the last separately released fusesidecar image so clusters
+		// with an older config-defaults ConfigMap continue to work.
+		FuseSidecarImage: DefaultFuseSidecarImage,
+
 		// Default to what Kf did prior to scaling CPU by GB/RAM.
 		AppCPUPerGBOfRAM: &defaultCPUPerGBOfRAM,
 
@@ -272,6 +282,7 @@ func (defaultsConfig *DefaultsConfig) getStringValues() map[string]*string {
 		buildInfoImageKey:             &defaultsConfig.BuildInfoImage,
 		buildTokenDownloadImageKey:    &defaultsConfig.BuildTokenDownloadImage,
 		buildHelpersImageKey:          &defaultsConfig.BuildHelpersImage,
+		fuseSidecarImageKey:           &defaultsConfig.FuseSidecarImage,
 		buildpacksV2LifecycleImageKey: &defaultsConfig.BuildpacksV2LifecycleImage,
 		buildTimeoutKey:               &defaultsConfig.BuildTimeout,
 		nopImageKey:                   &defaultsConfig.NopImage,

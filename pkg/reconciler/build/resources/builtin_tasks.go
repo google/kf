@@ -15,6 +15,7 @@
 package resources
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/google/kf/v2/pkg/apis/kf/config"
@@ -77,6 +78,11 @@ func buildpackV2Task(cfg *config.DefaultsConfig) *tektonv1beta1.TaskSpec {
 		optionalKanikoFlags = append(optionalKanikoFlags, "--snapshot-mode=redo")
 	}
 
+	fuseSidecarImage := cfg.FuseSidecarImage
+	if fuseSidecarImage == "" {
+		fuseSidecarImage = config.DefaultFuseSidecarImage
+	}
+
 	return &tektonv1beta1.TaskSpec{
 		Params: []tektonv1beta1.ParamSpec{
 			tektonutil.DefaultStringParam("BUILD_NAME", "The name of the Build to push destination image for.", ""),
@@ -127,10 +133,9 @@ func buildpackV2Task(cfg *config.DefaultsConfig) *tektonv1beta1.TaskSpec {
 				// A /tmp directory is necessary because some buildpacks use /tmp
 				// which causes cross-device links to be made because Tekton mounts
 				// the /workspace directory.
-				// TODO: add fuseimage to buildpackv2Build buildspec, and pull from config.
 				Args: []string{
 					"-euc",
-					`
+					fmt.Sprintf(`
 cp -r /staging/app /tmp/app
 /workspace/builder \
   -buildArtifactsCacheDir=/tmp/cache \
@@ -159,7 +164,7 @@ chmod a+x /workspace/entrypoint.bash
 start_cmd=$(cat /tmp/result.json | jq .process_types.web)
 
 cat << EOF > /workspace/Dockerfile
-FROM gcr.io/kf-releases/fusesidecar:v2.11.14 as builder
+FROM %s as builder
 
 FROM $(inputs.params.RUN_IMAGE)
 COPY launcher /lifecycle/launcher
@@ -181,7 +186,7 @@ COPY droplet droplet.tar.gz
 RUN tar -xzf droplet.tar.gz && rm droplet.tar.gz
 ENTRYPOINT ["/lifecycle/entrypoint.bash"]
 EOF
-`,
+`, fuseSidecarImage),
 				},
 				Resources: resources,
 				VolumeMounts: []corev1.VolumeMount{

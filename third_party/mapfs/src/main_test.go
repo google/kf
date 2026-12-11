@@ -20,7 +20,7 @@ import (
 	"github.com/tedsuo/ifrit"
 	"github.com/tedsuo/ifrit/ginkgomon"
 
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 )
 
@@ -76,7 +76,7 @@ func (r failRunner) Run(sigChan <-chan os.Signal, ready chan<- struct{}) error {
 		startCheckTimeout = time.After(startCheckDuration)
 	}
 
-	detectStartCheck := allOutput.Detect(r.StartCheck)
+	detectStartCheck := allOutput.Detect("%s", r.StartCheck)
 
 	for {
 		select {
@@ -162,11 +162,18 @@ var _ = Describe("mapfs Main", func() {
 		)
 
 		AfterEach(func() {
-			ginkgomon.Kill(driverProcess)
-			ginkgomon.Kill(flockProcess)
+			if driverProcess != nil {
+				ginkgomon.Kill(driverProcess)
+			}
+			if flockProcess != nil {
+				ginkgomon.Kill(flockProcess)
+			}
 		})
 
 		It("flock works", func() {
+			if os.Geteuid() != 0 {
+				Skip("requires root privileges to map UID/GID via setreuid/setregid")
+			}
 			srcDir, err := ioutil.TempDir("", "src")
 			Expect(err).NotTo(HaveOccurred())
 			targetDir, err := ioutil.TempDir("", "target")

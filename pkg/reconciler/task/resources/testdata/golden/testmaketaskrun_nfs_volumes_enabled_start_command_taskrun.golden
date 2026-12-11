@@ -23,6 +23,7 @@
 # cfg:
 #   appCPUMin: 100m
 #   appCPUPerGBOfRAM: 100m
+#   fuseSidecarImage: gcr.io/kf-releases/fusesidecar:v2.11.14
 # containerCommand:
 # - /launcher/lifecycle
 # space:

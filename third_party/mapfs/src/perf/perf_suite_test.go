@@ -2,11 +2,12 @@ package perf_test
 
 import (
 	"fmt"
-	. "github.com/onsi/ginkgo"
+	. "github.com/onsi/ginkgo/v2"
 	. "github.com/onsi/gomega"
 	"github.com/onsi/gomega/gbytes"
 	"github.com/onsi/gomega/gexec"
 	"io/ioutil"
+	"os"
 	"os/exec"
 	"time"
 
@@ -14,6 +15,9 @@ import (
 )
 
 func TestPerf(t *testing.T) {
+	if _, err := os.Stat("/start.sh"); err != nil {
+		t.Skip("skipping perf suite: /start.sh NFS test harness not present")
+	}
 	RegisterFailHandler(Fail)
 	RunSpecs(t, "Perf Suite")
 }

@@ -194,6 +194,7 @@ data:
     # The following images are used to execute builds. They SHOULD NOT be
     # modified except in rare circumstances.
     buildHelpersImage: "ko://github.com/google/kf/v2/cmd/build-helpers"
+    fuseSidecarImage: "gcr.io/PROJECT_PLACEHOLDER/fusesidecar:VERSION_PLACEHOLDER"
     buildKanikoExecutorImage: "gcr.io/kaniko-project/executor:latest"
     buildInfoImage: "kf-release-repository/build-info:kf-version"
     buildTokenDownloadImage: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
@@ -259,6 +260,7 @@ data:
   buildInfoImage: "ko://github.com/google/kf/v2/cmd/setup-buildpack-build"
   buildTokenDownloadImage: "gcr.io/google.com/cloudsdktool/cloud-sdk:slim"
   buildHelpersImage: "ko://github.com/google/kf/v2/cmd/build-helpers"
+  fuseSidecarImage: "gcr.io/PROJECT_PLACEHOLDER/fusesidecar:VERSION_PLACEHOLDER"
   nopImage: "ko://github.com/google/kf/v2/cmd/nop"
   buildDisableIstioSidecar: "false"
   buildPodResources: ""
