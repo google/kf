@@ -15,7 +15,7 @@
 package manifest
 
 import (
-	"github.com/docker/distribution/reference"
+	"github.com/distribution/reference"
 	"k8s.io/client-go/kubernetes/scheme"
 
 	mf "github.com/manifestival/manifestival"

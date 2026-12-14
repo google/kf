@@ -83,7 +83,7 @@ func ExampleMakeTaskRun_verifyTaskRunSetup() {
 	fmt.Println("OwnerReferences Count:", len(taskRun.OwnerReferences))
 
 	// Output: Name: my-task
-	// Label Count: 5
+	// Label Count: 6
 	// Managed By: kf
 	// NetworkPolicy: app
 	// Service account: my-sa

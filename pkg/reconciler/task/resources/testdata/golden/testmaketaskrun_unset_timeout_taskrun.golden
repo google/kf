@@ -49,6 +49,7 @@
             "app.kubernetes.io/managed-by": "kf",
             "app.kubernetes.io/name": "",
             "kf.dev/networkpolicy": "app",
+            "sidecar.istio.io/inject": "true",
             "tekton.dev/pipelineTask": "user-container"
         },
         "annotations": {

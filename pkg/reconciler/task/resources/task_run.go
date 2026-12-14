@@ -54,6 +54,7 @@ func makeObjectMeta(name string, task *v1alpha1.Task, app *v1alpha1.App) metav1.
 			map[string]string{
 				v1alpha1.ManagedByLabel:     "kf",
 				v1alpha1.NetworkPolicyLabel: v1alpha1.NetworkPolicyApp,
+				"sidecar.istio.io/inject":   "true",
 
 				// NOTE: This label is used by the CLI to find relevant pods
 				// for logging.

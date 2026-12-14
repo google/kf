@@ -64,13 +64,11 @@ func TestIntegration_BuildWithoutIstioSideCar(t *testing.T) {
 
 				t.Cleanup(func() {
 					integration.Logf(t, "setting cluster's buildDisableIstioSidecar back to false...")
-					_, err := kubeClient.
-						CoreV1().
-						ConfigMaps("kf").
+					_, err := kfSystemClient.
 						Patch(
 							// It's likely the ctx is done.
 							context.Background(),
-							kfconfig.DefaultsConfigName,
+							"kfsystem",
 							types.JSONPatchType,
 							[]byte(`[{"op": "replace", "path": "/spec/kf/config/buildDisableIstioSidecar", "value": false}]`),
 							metav1.PatchOptions{},
