@@ -86,9 +86,11 @@ func MakeDeployment(serviceInstance *v1alpha1.ServiceInstance, cfg *config.Confi
 					Labels: v1alpha1.UnionMaps(
 						PodLabels(serviceInstance),
 
-						// Insert a label for isolating apps with their own NetworkPolicies.
+						// Insert a label for isolating apps with their own NetworkPolicies
+						// and enforcing Istio sidecar injection.
 						map[string]string{
 							v1alpha1.NetworkPolicyLabel: v1alpha1.NetworkPolicyApp,
+							"sidecar.istio.io/inject":   "true",
 						}),
 					Annotations: map[string]string{
 						"sidecar.istio.io/inject":                          "true",

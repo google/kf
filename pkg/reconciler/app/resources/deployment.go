@@ -96,9 +96,11 @@ func MakeDeployment(
 						// Add in the App's labels, which may be user-defined.
 						PodLabels(app),
 
-						// Insert a label for isolating apps with their own NetworkPolicies.
+						// Insert a label for isolating apps with their own NetworkPolicies
+						// and enforcing Istio sidecar injection.
 						map[string]string{
 							v1alpha1.NetworkPolicyLabel: v1alpha1.NetworkPolicyApp,
+							"sidecar.istio.io/inject":   "true",
 						}),
 					Annotations: v1alpha1.UnionMaps(
 						// Add in the App's annotations, which may be user-defined,

@@ -105,6 +105,7 @@ func TestMakeDeployment(t *testing.T) {
 								"app.kubernetes.io/managed-by": "kf",
 								"app.kubernetes.io/name":       "my-app",
 								v1alpha1.NetworkPolicyLabel:    v1alpha1.NetworkPolicyApp,
+								"sidecar.istio.io/inject":      "true",
 							},
 							Annotations: map[string]string{
 								"sidecar.istio.io/inject":                          "true",
@@ -195,6 +196,7 @@ func TestMakeDeployment(t *testing.T) {
 								"app.kubernetes.io/managed-by": "kf",
 								"app.kubernetes.io/name":       "my-app",
 								v1alpha1.NetworkPolicyLabel:    v1alpha1.NetworkPolicyApp,
+								"sidecar.istio.io/inject":      "true",
 							},
 							Annotations: map[string]string{
 								"sidecar.istio.io/inject":                          "true",
@@ -222,6 +224,7 @@ func TestMakeDeployment(t *testing.T) {
 					Name: "my-app",
 					Labels: map[string]string{
 						"app.kubernetes.io/managed-by": "user-defined",
+						"sidecar.istio.io/inject":      "false",
 					},
 					Annotations: map[string]string{
 						"sidecar.istio.io/inject":                          "false",
@@ -258,6 +261,7 @@ func TestMakeDeployment(t *testing.T) {
 						"app.kubernetes.io/component":  "app-scaler",
 						"app.kubernetes.io/managed-by": "kf",
 						"app.kubernetes.io/name":       "my-app",
+						"sidecar.istio.io/inject":      "false",
 					},
 					OwnerReferences: []metav1.OwnerReference{
 						{
@@ -286,6 +290,7 @@ func TestMakeDeployment(t *testing.T) {
 								"app.kubernetes.io/managed-by": "kf",
 								"app.kubernetes.io/name":       "my-app",
 								v1alpha1.NetworkPolicyLabel:    v1alpha1.NetworkPolicyApp,
+								"sidecar.istio.io/inject":      "true",
 							},
 							Annotations: map[string]string{
 								"sidecar.istio.io/inject":                          "true",

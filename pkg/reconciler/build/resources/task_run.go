@@ -44,9 +44,9 @@ func makeObjectMeta(
 	build *v1alpha1.Build,
 	defaultsConfig *kfconfig.DefaultsConfig,
 ) metav1.ObjectMeta {
-	sidecarAnnotation := "true"
+	sidecarInject := "true"
 	if defaultsConfig != nil && defaultsConfig.BuildDisableIstioSidecar {
-		sidecarAnnotation = "false"
+		sidecarInject = "false"
 	}
 
 	return metav1.ObjectMeta{
@@ -60,10 +60,11 @@ func makeObjectMeta(
 			build.GetLabels(), map[string]string{
 				managedByLabel:              "kf",
 				v1alpha1.NetworkPolicyLabel: v1alpha1.NetworkPolicyBuild,
+				"sidecar.istio.io/inject":   sidecarInject,
 			}),
 		Annotations: map[string]string{
 			// Allow Istio injection on Tekton tasks.
-			"sidecar.istio.io/inject": sidecarAnnotation,
+			"sidecar.istio.io/inject": sidecarInject,
 		},
 	}
 }

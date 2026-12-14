@@ -143,7 +143,7 @@ func ExampleMakeTaskRun_customTask_taskRun_addedParams() {
 	fmt.Println("Node Selector Count:", len(taskRun.Spec.PodTemplate.NodeSelector))
 
 	// Output: Name: my-build
-	// Label Count: 2
+	// Label Count: 3
 	// Managed By: kf
 	// NetworkPolicy: build
 	// Service Account: some-account
@@ -260,6 +260,7 @@ func TestMakeTaskRun(t *testing.T) {
 
 		testutil.AssertNil(t, "err", err)
 		testutil.AssertEqual(t, "annotation", "false", tr.Annotations["sidecar.istio.io/inject"])
+		testutil.AssertEqual(t, "label", "false", tr.Labels["sidecar.istio.io/inject"])
 	})
 
 	t.Run("Set the istio injection annotation to true", func(t *testing.T) {
@@ -281,6 +282,7 @@ func TestMakeTaskRun(t *testing.T) {
 
 		testutil.AssertNil(t, "err", err)
 		testutil.AssertEqual(t, "annotation", "true", tr.Annotations["sidecar.istio.io/inject"])
+		testutil.AssertEqual(t, "label", "true", tr.Labels["sidecar.istio.io/inject"])
 	})
 
 	t.Run("Set default timeout when configured timeout is empty", func(t *testing.T) {

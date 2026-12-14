@@ -33,6 +33,7 @@ spec:
       labels:
         app: controller
         kf.dev/release: VERSION_PLACEHOLDER
+        sidecar.istio.io/inject: "false"
     spec:
       serviceAccountName: controller
       containers:
