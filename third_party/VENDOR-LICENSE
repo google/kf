@@ -3470,6 +3470,8 @@ Module: go.opentelemetry.io/auto/sdk
 Module: go.opentelemetry.io/auto/sdk
 Module: go.opentelemetry.io/proto/otlp
 Module: go.opentelemetry.io/proto/otlp
+Module: go.opentelemetry.io/proto/slim/otlp
+Module: go.opentelemetry.io/proto/slim/otlp
 Module: knative.dev/caching
 Module: knative.dev/operator
 Module: knative.dev/pkg (imported as knative.dev/pkg)
@@ -9011,8 +9013,8 @@ THE SOFTWARE.
 
 
 ===========================================================
-Module: github.com/cenkalti/backoff/v5
-Module: github.com/cenkalti/backoff/v5
+Module: github.com/cenkalti/backoff/v7
+Module: github.com/cenkalti/backoff/v7
 
 
 The MIT License (MIT)
